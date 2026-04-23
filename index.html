@@ -1,0 +1,32 @@
+import kociemba
+
+def solve_cube(state):
+    """
+    State-Format: UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
+    Reihenfolge der Flächen: Up, Right, Front, Down, Left, Back
+    """
+    try:
+        solution = kociemba.solve(state)
+        return solution
+    except Exception as e:
+        return f"Fehler: Ungültiger Würfel-Status! ({str(e)})"
+
+def main():
+    print("--- Rubik's Cube Solver ---")
+    print("Gib den Status deines Würfels ein (54 Zeichen: U, R, F, D, L, B):")
+    
+    # Beispiel für einen gelösten Würfel:
+    # UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
+    user_input = input("> ").strip()
+
+    if len(user_input) != 54:
+        print("Fehler: Du musst genau 54 Zeichen eingeben.")
+        return
+
+    print("\nBerechne Lösung...")
+    result = solve_cube(user_input)
+    
+    print(f"\nLösungsweg:\n{result}")
+
+if __name__ == "__main__":
+    main()
